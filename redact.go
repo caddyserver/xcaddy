@@ -125,7 +125,9 @@ func (r *redactor) mask(line []byte) []byte {
 			return []byte(redactedPlaceholder + "\n")
 		}
 		if keyBlockBegin.Match(line) {
-			r.inKeyBlock = true
+			if !keyBlockEnd.Match(line) {
+				r.inKeyBlock = true
+			}
 			return []byte(redactedPlaceholder + "\n")
 		}
 	}
