@@ -369,7 +369,7 @@ func (env environment) runCommand(ctx context.Context, cmd *exec.Cmd) error {
 		select {
 		case <-time.After(15 * time.Second):
 			_ = cmd.Process.Kill()
-		case <-cmdErrChan:
+		case <-cmdErrChan: //nolint:errcheck // Context cancellation takes precedence over the process error.
 		}
 		return ctx.Err()
 	}
