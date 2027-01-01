@@ -76,11 +76,17 @@ func getCaddyOutputFile() string {
 }
 
 func setcapIfRequested(output string) error {
-	if os.Getenv("XCADDY_SETCAP") != "1" {
+	var flags string
+	switch os.Getenv("XCADDY_SETCAP") {
+	case "1":
+		flags = "p"
+	case "ep":
+		flags = "ep"
+	default:
 		return nil
 	}
 
-	args := []string{"setcap", "cap_net_bind_service=+ep", output}
+	args := []string{"setcap", "cap_net_bind_service=+" + flags, output}
 
 	// check if sudo isn't available, or we were instructed not to use it
 	_, sudoNotFound := exec.LookPath("sudo")
